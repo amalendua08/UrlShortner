@@ -1,0 +1,35 @@
+﻿@model IEnumerable<WebApplication.Models.UrlItem>
+@{
+    WebApplication.Models.Pager pager = ViewBag.Pager;
+}
+
+<h2>My Shortened Links</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Shorten New URL</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Short Link (Click to Test)</th>
+            <th>Original URL</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>
+                    <a href="/Short/@item.ShortCode" target="_blank">
+                        /Short/@item.ShortCode
+                    </a>
+                </td>
+                <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;">@item.OriginalUrl</td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger" onclick="return confirm('Delete this link?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
